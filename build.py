@@ -9,7 +9,7 @@ Static-site builder for roadcodez.com (no dependencies, Python 3 only).
 Run:  python3 build.py
 Edit pages in src/, then rebuild. Do not hand-edit site/*.html (it is overwritten).
 """
-import re, sys
+import hashlib, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -48,14 +48,14 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v={css_v}">
 <script>document.documentElement.classList.add('js')</script>
 {extra_head}</head>
 <body>
 """
 
 TAIL = """
-<script src="js/site.js" defer></script>
+<script src="js/site.js?v={js_v}" defer></script>
 </body>
 </html>
 """
@@ -71,7 +71,12 @@ def parse(path):
     fm = dict(re.findall(r"^(\w+):\s*(.+)$", meta, re.M))
     return fm, body
 
+def asset_version(rel):
+    """Short content hash, added as ?v=... so browsers fetch a changed file instead of a cached one."""
+    return hashlib.sha256((OUT / rel).read_bytes()).hexdigest()[:10]
+
 def build():
+    css_v, js_v = asset_version("css/styles.css"), asset_version("js/site.js")
     header = (SRC / "_header.html").read_text()
     footer = (SRC / "_footer.html").read_text()
     pages = sorted(p for p in SRC.glob("*.html") if not p.name.startswith("_"))
@@ -90,8 +95,8 @@ def build():
         extra = ORG_LD if name == "index.html" else ""
         if fm.get("noindex"):
             extra += '<meta name="robots" content="noindex">\n'
-        head = HEAD.format(title=fm["title"], description=fm["description"], canon=canon, domain=DOMAIN, extra_head=extra)
-        html = head + h + '<main id="main">\n' + body.strip() + "\n</main>\n" + footer + TAIL
+        head = HEAD.format(title=fm["title"], description=fm["description"], canon=canon, domain=DOMAIN, extra_head=extra, css_v=css_v)
+        html = head + h + '<main id="main">\n' + body.strip() + "\n</main>\n" + footer + TAIL.format(js_v=js_v)
         (OUT / name).write_text(html)
         print("built", name)
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % DOMAIN)

@@ -13,5 +13,6 @@ This file tracks the **true current version** of this repo, as released and as c
 
 ## Log
 
+v0.5 — 2026-12-22 — stylesheet/script links carry a content-hash version tag so CSS/JS changes reach browsers that have the old file cached
 v0.4 — 2026-12-22 — About page: career step 3 copy expanded (courseware, training, forward-deployed support); fixed doubled step numbers
 v0.3 — 2026-12-03 — initialized (bootstrap; see CHANGELOG_UPDATES.md for what v0.1–v0.3 cover)

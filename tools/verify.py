@@ -39,7 +39,7 @@ for p in pages:
     m = re.search(r'<header.*?</header>', h, re.S)
     first_a = re.search(r'<a class="brand" href="([^"]+)"', m.group(0)) if m else None
     check(f"{p.name}: logo link goes Home", bool(first_a) and first_a.group(1) == "index.html")
-    for ref in re.findall(r'(?:src|href)="([^"#?:]+\.(?:html|css|js|png|jpg|svg|xml|txt))"', h):
+    for ref in re.findall(r'(?:src|href)="([^"#?:]+\.(?:html|css|js|png|jpg|svg|xml|txt))(?:\?v=[0-9a-f]+)?"', h):
         check(f"{p.name}: local ref exists -> {ref}", (ROOT / "site" / ref).exists())
 for svg in parts:
     t = svg.read_text()

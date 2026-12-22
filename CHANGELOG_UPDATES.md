@@ -28,3 +28,7 @@ Dark/chrome/gold futuristic truck-and-globe look. Not deployed live yet as of th
 - 2026-12-22 -- fix: `.steps` lists (About, Training) showed each number twice on the live site --
   the browser's own "3." marker plus the round badge. Removed the default list marker and indent
   in `site/css/styles.css`; cards now use the full column width.
+- 2026-12-22 -- fix: after v0.4 deployed, the step-number fix did not show on a phone that had the
+  old `styles.css` cached (the new About copy did show, so the HTML was current). `build.py` now
+  adds `?v=<content hash>` to the `css/styles.css` and `js/site.js` links, so any change to those
+  files changes the URL and browsers fetch the new file. `tools/verify.py` link check accepts the tag.
