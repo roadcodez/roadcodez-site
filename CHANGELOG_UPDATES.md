@@ -22,3 +22,9 @@ Dark/chrome/gold futuristic truck-and-globe look. Not deployed live yet as of th
 
 - 2026-12-03 -- bootstrap: added CHANGELOG_VERSION.md, CHANGELOG_UPDATES.md, PLATFORM_CHECKIN_LOG.md.
   (Earlier build history not reconstructed here -- see `git log` for the real commit history.)
+- 2026-12-22 -- About page, career step 3 ("Contracting, into software-defined radios"): added that
+  the work included developing courseware for multi-vendor systems-of-systems, then delivering
+  platform training, over-the-shoulder coaching and forward-deployed support.
+- 2026-12-22 -- fix: `.steps` lists (About, Training) showed each number twice on the live site --
+  the browser's own "3." marker plus the round badge. Removed the default list marker and indent
+  in `site/css/styles.css`; cards now use the full column width.
