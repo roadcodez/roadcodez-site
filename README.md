@@ -15,7 +15,7 @@ roadcodez-site/
 
 ## Edit + preview
 1. Edit files in `src/` (copy lives in `site/css/styles.css`, `site/js/site.js` and `site/assets/` — those are edited in place).
-2. `python3 build.py`
+2. `python3 build.py` (always rebuild after editing `styles.css` or `site.js`: the build stamps their links with a content hash so browsers don't keep showing a cached copy)
 3. Preview: `python3 -m http.server 4173 --directory site` then open http://localhost:4173
 
 ## Brand assets (site/assets)
